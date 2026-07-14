@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api";
 
@@ -11,23 +10,30 @@ function Register() {
   });
 
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
 
   const handleChange = (event) => {
-    setFormData({
-      ...formData,
-      [event.target.name]: event.target.value,
-    });
+    const { name, value } = event.target;
+
+    setFormData((currentData) => ({
+      ...currentData,
+      [name]: value,
+    }));
   };
 
   const handleRegister = async (event) => {
     event.preventDefault();
+
     setMessage("");
+    setLoading(true);
 
     try {
-   await api.post("/auth/register", formData);
+      const response = await api.post("/auth/register", formData);
 
       console.log("Register response:", response.data);
+
       alert("Registration successful! Please login.");
       navigate("/login");
     } catch (error) {
@@ -39,6 +45,8 @@ function Register() {
         "Registration failed. Check whether the username or email already exists.";
 
       setMessage(String(backendMessage));
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -75,7 +83,9 @@ function Register() {
             required
           />
 
-          <button type="submit">Register</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Registering..." : "Register"}
+          </button>
         </form>
 
         {message && <p className="error-message">{message}</p>}

@@ -16,9 +16,17 @@ function Navbar() {
         <p>Enterprise Workforce Intelligence</p>
       </div>
 
-      <div className="navbar-user">
-        <span>● Administrator</span>
-        <button onClick={logout}>Logout</button>
+      <div className="navbar-right">
+        <div className="admin-badge">
+          Administrator
+        </div>
+
+        <button
+          className="logout-button"
+          onClick={logout}
+        >
+          Logout
+        </button>
       </div>
     </header>
   );

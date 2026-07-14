@@ -62,98 +62,117 @@ function AddEmployee() {
     <div className="app-layout">
       <Sidebar />
 
-      <div className="main-content">
+      <main className="main-content">
         <Navbar />
 
-        <main className="page-content">
+        <section className="page-content">
           <div className="page-header">
             <div>
+              <p className="page-eyebrow">Employee Management</p>
               <h1>Add Employee</h1>
-              <p>Create a new employee record</p>
+              <p className="page-description">
+                Create a new employee record for your organisation.
+              </p>
             </div>
           </div>
 
           <div className="form-card">
-            <form onSubmit={handleSubmit}>
-              <label>First Name</label>
+            <form className="employee-form" onSubmit={handleSubmit}>
+              <div className="form-group">
+                <label htmlFor="firstName">First Name</label>
+                <input
+                  id="firstName"
+                  type="text"
+                  name="firstName"
+                  placeholder="Enter first name"
+                  value={employee.firstName}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-              <input
-                type="text"
-                name="firstName"
-                placeholder="Enter first name"
-                value={employee.firstName}
-                onChange={handleChange}
-                required
-              />
+              <div className="form-group">
+                <label htmlFor="lastName">Last Name</label>
+                <input
+                  id="lastName"
+                  type="text"
+                  name="lastName"
+                  placeholder="Enter last name"
+                  value={employee.lastName}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-              <label>Last Name</label>
+              <div className="form-group form-group-full">
+                <label htmlFor="email">Email Address</label>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="Enter employee email"
+                  value={employee.email}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-              <input
-                type="text"
-                name="lastName"
-                placeholder="Enter last name"
-                value={employee.lastName}
-                onChange={handleChange}
-                required
-              />
+              <div className="form-group">
+                <label htmlFor="department">Department</label>
+                <input
+                  id="department"
+                  type="text"
+                  name="department"
+                  placeholder="Enter department"
+                  value={employee.department}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
 
-              <label>Email Address</label>
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter employee email"
-                value={employee.email}
-                onChange={handleChange}
-                required
-              />
-
-              <label>Department</label>
-
-              <input
-                type="text"
-                name="department"
-                placeholder="Enter department"
-                value={employee.department}
-                onChange={handleChange}
-                required
-              />
-
-              <label>Salary</label>
-
-              <input
-                type="number"
-                name="salary"
-                placeholder="Enter salary"
-                value={employee.salary}
-                onChange={handleChange}
-                min="0"
-                required
-              />
+              <div className="form-group">
+                <label htmlFor="salary">Salary</label>
+                <input
+                  id="salary"
+                  type="number"
+                  name="salary"
+                  placeholder="Enter salary"
+                  value={employee.salary}
+                  onChange={handleChange}
+                  min="0"
+                  step="0.01"
+                  required
+                />
+              </div>
 
               {message && (
-                <div className="error-message">
+                <div className="error-message form-group-full">
                   {message}
                 </div>
               )}
 
-              <div className="form-actions">
-                <button type="submit" disabled={loading}>
-                  {loading ? "Saving..." : "Save Employee"}
-                </button>
-
+              <div className="form-actions form-group-full">
                 <button
                   type="button"
                   className="cancel-button"
                   onClick={() => navigate("/employees")}
+                  disabled={loading}
                 >
                   Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className="primary-button"
+                  disabled={loading}
+                >
+                  {loading ? "Saving..." : "Save Employee"}
                 </button>
               </div>
             </form>
           </div>
-        </main>
-      </div>
+        </section>
+      </main>
     </div>
   );
 }
