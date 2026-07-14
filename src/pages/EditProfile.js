@@ -22,9 +22,10 @@ function EditProfile() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
+ useEffect(() => {
     loadProfile();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+}, []);
 
   const loadProfile = async () => {
     try {

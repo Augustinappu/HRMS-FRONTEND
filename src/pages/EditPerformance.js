@@ -16,10 +16,10 @@ function EditPerformance() {
     performanceStatus: "Good",
   });
 
-  useEffect(() => {
+useEffect(() => {
     fetchPerformance();
-  }, []);
-
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+}, []);
   const fetchPerformance = async () => {
     try {
       const response = await api.get(`/api/performance/${id}`);

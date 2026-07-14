@@ -18,8 +18,8 @@ function EditAttendance() {
 
   useEffect(() => {
     fetchAttendance();
-  }, []);
-
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+}, []);
   const fetchAttendance = async () => {
     try {
       const response = await api.get(`/api/attendance/${id}`);
