@@ -40,8 +40,8 @@ function AIInsights() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:8082/api/ai/insights",
-        {
+        "https://employee-service-production-6d16.up.railway.app/api/ai/insights",
+      {
           headers: {
             Authorization: `Bearer ${token}`,
           },
